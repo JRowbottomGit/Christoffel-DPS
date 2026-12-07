@@ -1,0 +1,20 @@
+# Pinball flow with PhySense's Transolver (PhySense rows of the Pinball table).
+model: physense_mesh
+dataset: Pinball
+checkpoint: checkpoints/physense_pinball/ckpt_78
+code: ../PhySense                  # modified copy of github.com/thuml/PhySense
+data: ../GRIFDIR/data/Pinball
+mesh: checkpoints/grifdir_pinball/mesh/Pinball_mesh_coords.pt
+sensors: grifdir_pinball           # sensor locations in results/sensors
+
+steps: 5                           # Euler steps
+budgets: [1, 5, 10, 15, 20, 25, 30]
+seed: 42
+
+# Evaluation fields: the first 100 snapshots of the trajectories PhySense did
+# not train on, as [split, trajectory, number of leading time steps].
+trajectories:
+  - [train, 324, 31]
+  - [train, 166, 31]
+  - [train, 91, 31]
+  - [train, 42, 7]

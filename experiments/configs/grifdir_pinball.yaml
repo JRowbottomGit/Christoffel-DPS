@@ -1,0 +1,50 @@
+# Pinball flow with the GRIFDIR mesh diffusion prior (Section 5.1).
+model: grifdir
+dataset: Pinball
+checkpoint: checkpoints/grifdir_pinball
+code: ../GRIFDIR                   # clone of github.com/JRowbottomGit/GRIFDIR
+data: ../GRIFDIR/data/Pinball      # its dataset, zenodo.org/records/20753301
+
+steps: 50
+budgets: [1, 5, 10, 15, 20, 25, 30]
+seed: 42
+
+# Evaluation fields as [split, trajectory, time step], drawn with seed 42 from
+# all 500 simulated trajectories.
+fields:
+  - [train, 253, 15]
+  - [train, 326, 11]
+  - [train, 56, 5]
+  - [train, 83, 28]
+  - [train, 289, 24]
+  - [train, 272, 19]
+  - [test, 3, 12]
+  - [train, 88, 25]
+  - [train, 77, 16]
+  - [valid, 4, 13]
+  - [train, 219, 13]
+  - [train, 380, 7]
+  - [train, 27, 2]
+  - [train, 270, 17]
+  - [valid, 34, 27]
+  - [train, 245, 1]
+  - [train, 383, 26]
+  - [train, 162, 25]
+  - [train, 321, 8]
+  - [train, 161, 19]
+
+# Placement settings, used with --recompute.
+pod_modes: 50
+sigma: 0.1                         # noise level assumed by the optimal designs
+pairs: 5000                        # snapshot pairs in the Christoffel function
+
+ensemble:
+  mode: relocate                   # Algorithm 2
+  score: spacing                   # or christoffel, eq. (4.4)
+  chains: 20
+  drift_steps: [5, 9, 14, 18, 23, 27, 32, 36, 41, 45]
+  anchors: 3
+  radius: 0.1                      # a twentieth of the domain width
+  noise: 0.1                       # measurement noise
+  prune: 1.0
+  heun: drift                      # second-order correction at drift steps only

@@ -1,0 +1,24 @@
+# Kolmogorov flow with the masked diffusion prior of Amoros-Trepat et al.
+# (Section 5.3).
+model: sparse_reconstruction
+dataset: Kolmogorov
+code: ../sparse-reconstruction     # clone of github.com/tum-pbs/sparse-reconstruction
+data: ../sparse-reconstruction/data/kf_2d_re1000_256_40seed.npy
+
+steps: 100
+budgets: [1, 25, 50, 100, 500, 1000, 2000]
+seed: 42
+fields: 10                         # the first 10 test fields
+
+# Placement settings, used with --recompute. Snapshots are the test set.
+pod_modes: 50
+sigma: 0.1
+pairs: 10000
+
+ensemble:
+  mode: acquire                    # sensors are added during sampling
+  score: spacing                   # or christoffel, eq. (4.4)
+  shared: true                     # the three snapshots share their sensors
+  chains: 20
+  drift_steps: [5, 23, 42, 61, 80]
+  fields: 5

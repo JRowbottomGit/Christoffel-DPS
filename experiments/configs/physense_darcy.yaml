@@ -1,0 +1,17 @@
+# Darcy flow with PhySense's grid model (PhySense rows of the Darcy table).
+model: physense_grid
+dataset: Darcy
+checkpoint: checkpoints/physense_darcy/ckpt_700
+code: ../PhySense                  # modified copy of github.com/thuml/PhySense
+data: ../DiffusionPDE/data/testing/darcy.mat
+sensors: diffusionpde_darcy        # sensor locations in results/sensors
+sensor_group: 1                    # a and u are both measured at the sensors chosen for u
+
+side: 128
+scale: [0.2, 115.0]                # the network sees scale * field + shift
+shift: [-1.5, -0.9]
+steps: 10                          # Euler steps
+budgets: [1, 5, 10, 25, 50, 100, 200, 500]
+seed: 42
+fields: 100                        # the first 100 test fields
+metric: 1                          # the error is reported for u

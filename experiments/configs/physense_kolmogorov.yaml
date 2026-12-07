@@ -1,0 +1,17 @@
+# Kolmogorov flow with PhySense's grid model (PhySense rows of the Kolmogorov table).
+model: physense_grid
+dataset: Kolmogorov
+checkpoint: checkpoints/physense_kmflow/ckpt_200
+code: ../PhySense                  # modified copy of github.com/thuml/PhySense
+data: ../sparse-reconstruction/data/kf_2d_re1000_256_40seed.npy
+data_args: {held_out_from: 3180}   # PhySense trained on the first 3180 fields, unshuffled
+sensors: sparse_reconstruction_kolmogorov
+
+side: 256
+scale: [0.2089777, 0.2089777, 0.2089777]   # 1 / 4.7852
+shift: [0.0, 0.0, 0.0]
+steps: 10                          # Euler steps
+budgets: [1, 25, 50, 100, 500, 1000, 2000]
+seed: 42
+fields: 100                        # the first 100 held-out fields
+metric: 2                          # the error is reported for the last snapshot
